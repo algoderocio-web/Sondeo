@@ -1,0 +1,1022 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sondeo de Interés: Curso de Conservación de Montes | Fuente-Álamo</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              50: '#f2f8f4',
+              100: '#e1efe5',
+              200: '#c2dfcb',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between">
+
+  <!-- NOTIFICACIÓN TOAST -->
+  <div id="toast" class="fixed top-5 left-1/2 transform -translate-x-1/2 z-50 bg-slate-900 text-white px-6 py-3 rounded-xl shadow-2xl flex items-center space-x-3 transition-all duration-300 opacity-0 pointer-events-none">
+    <span id="toast-icon">🟢</span>
+    <span id="toast-message" class="font-medium text-sm">Mensaje</span>
+  </div>
+
+  <!-- INTERFAZ PÚBLICA DE LA ENCUESTA -->
+  <div id="view-public" class="flex-grow flex flex-col">
+    <!-- Cabecera -->
+    <header class="bg-gradient-to-r from-forest-800 to-forest-900 text-white py-10 px-4 shadow-md text-center">
+      <div class="max-w-3xl mx-auto">
+        <div class="inline-flex items-center space-x-2 bg-emerald-900/60 border border-emerald-500/30 px-3 py-1 rounded-full text-xs text-emerald-300 font-semibold uppercase tracking-wider mb-4">
+          🌲 DIPUALBA PROTEGE II
+        </div>
+        <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">Sondeo de Interés Formativo</h1>
+        <p class="text-emerald-100/90 mt-2 text-sm md:text-base max-w-xl mx-auto">
+          Curso con derecho a beca diaria de <span class="font-semibold text-white">Actividades Auxiliares en Conservación y Mejora de Montes</span> en Fuente-Álamo.
+        </p>
+      </div>
+    </header>
+
+    <!-- Formulario principal -->
+    <main class="max-w-3xl w-full mx-auto p-4 md:p-6 flex-grow">
+      <!-- Info del curso -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 md:p-6 shadow-sm mb-6 space-y-4">
+        <h3 class="font-bold text-forest-900 text-lg flex items-center gap-2">
+          <span>💡</span> Sobre este curso en Fuente-Álamo
+        </h3>
+        <p class="text-slate-600 text-sm leading-relaxed">
+          La Diputación de Albacete evalúa la viabilidad de impartir esta especialidad formativa homologada de 354 horas. Está dirigida principalmente a fomentar el empleo en zonas forestales y rurales, ofreciendo una <strong>beca de asistencia por cada día de clase</strong>.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs text-slate-500">
+          <div class="flex items-center gap-2">
+            <span class="text-forest-600">✔</span> Diploma Oficial de Profesionalidad.
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-forest-600">✔</span> Prácticas reales en entornos naturales.
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-forest-600">✔</span> Clases teóricas y prácticas integradas.
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-forest-600">✔</span> Ayuda económica directa para el alumno.
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulario -->
+      <form id="public-form" onsubmit="submitForm(event)" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-slate-50 px-6 py-4 border-b border-slate-150">
+          <h2 class="font-bold text-slate-700">Tus datos de Inscripción Previa</h2>
+        </div>
+        
+        <div class="p-6 space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label for="fullName" class="block text-sm font-semibold text-slate-700 mb-2">Nombre y Apellidos *</label>
+              <input type="text" id="fullName" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-forest-600 focus:border-transparent transition-all" placeholder="Ej. Juan Pérez García">
+            </div>
+            <div>
+              <label for="phone" class="block text-sm font-semibold text-slate-700 mb-2">Teléfono de contacto *</label>
+              <input type="tel" id="phone" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-forest-600 focus:border-transparent transition-all" placeholder="Ej. 600 000 000">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label for="age" class="block text-sm font-semibold text-slate-700 mb-2">Edad *</label>
+              <input type="number" id="age" required min="16" max="99" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-forest-600 focus:border-transparent transition-all" placeholder="Ej. 42">
+            </div>
+            <div>
+              <label for="laboral" class="block text-sm font-semibold text-slate-700 mb-2">Situación Laboral Actual *</label>
+              <select id="laboral" required class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-forest-600 focus:border-transparent transition-all">
+                <option value="" disabled selected>Selecciona tu situación</option>
+                <option value="Desempleado">Desempleado/a (Inscrito/a en SEPE)</option>
+                <option value="Trabajador">Trabajador/a por cuenta ajena o autónomo/a</option>
+                <option value="Estudiante">Estudiante</option>
+                <option value="Otro">Otra situación</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Colectivos prioritarios -->
+          <div>
+            <span class="block text-sm font-semibold text-slate-700 mb-1">Colectivo Prioritario de Acceso</span>
+            <span class="block text-xs text-slate-400 mb-3">Marca las opciones con las que te identifiques (puedes marcar varias):</span>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex items-start p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-all">
+                <input type="checkbox" name="colectivos" value="Desempleado Larga Duración" class="mt-1 w-4 h-4 text-forest-600 border-slate-300 rounded focus:ring-forest-500">
+                <span class="ml-3 text-sm text-slate-600">Desempleado/a de larga duración</span>
+              </label>
+
+              <label class="flex items-start p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-all">
+                <input type="checkbox" name="colectivos" value="Mayor 45 años" class="mt-1 w-4 h-4 text-forest-600 border-slate-300 rounded focus:ring-forest-500">
+                <span class="ml-3 text-sm text-slate-600">Mayor de 45 años</span>
+              </label>
+
+              <label class="flex items-start p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-all">
+                <input type="checkbox" name="colectivos" value="Persona con discapacidad" class="mt-1 w-4 h-4 text-forest-600 border-slate-300 rounded focus:ring-forest-500">
+                <span class="ml-3 text-sm text-slate-600">Persona con discapacidad (&ge;33%)</span>
+              </label>
+
+              <label class="flex items-start p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-all">
+                <input type="checkbox" name="colectivos" value="Origen extranjero" class="mt-1 w-4 h-4 text-forest-600 border-slate-300 rounded focus:ring-forest-500">
+                <span class="ml-3 text-sm text-slate-600 font-medium text-forest-700">Participante de origen extranjero 🌍</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+            <div>
+              <label for="interest" class="block text-sm font-semibold text-slate-700 mb-2">¿Te apuntarías si se realiza en Fuente-Álamo? *</label>
+              <select id="interest" required class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-forest-600 focus:border-transparent transition-all">
+                <option value="" disabled selected>Selecciona tu interés</option>
+                <option value="Sí">Sí, me interesa firmemente</option>
+                <option value="Depende">Depende de las fechas o el horario</option>
+                <option value="No">No me interesa</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="schedule" class="block text-sm font-semibold text-slate-700 mb-2">Preferencia de Horario *</label>
+              <select id="schedule" required class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-forest-600 focus:border-transparent transition-all">
+                <option value="" disabled selected>Selecciona preferencia</option>
+                <option value="Mañanas">Mañanas (8:00 - 14:00)</option>
+                <option value="Tardes">Tardes (16:00 - 21:00)</option>
+                <option value="Indiferente">Me es indiferente</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="notes" class="block text-sm font-semibold text-slate-700 mb-2">Observaciones o dudas (Opcional)</label>
+            <textarea id="notes" rows="3" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-forest-600 focus:border-transparent transition-all" placeholder="Añade cualquier detalle o aclaración que estimes oportuna..."></textarea>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 px-6 py-4 border-t border-slate-150 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p class="text-xs text-slate-400 text-center sm:text-left max-w-md">
+            🔒 Los datos proporcionados serán utilizados exclusivamente para la gestión de este programa formativo en colaboración con la Diputación de Albacete.
+          </p>
+          <button type="submit" class="w-full sm:w-auto bg-forest-700 hover:bg-forest-600 text-white font-bold px-8 py-3.5 rounded-xl shadow-md transition-all active:scale-95">
+            Enviar mi Registro
+          </button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <!-- INTERFAZ PRIVADA DE ADMINISTRACIÓN (OCULTA POR DEFECTO) -->
+  <div id="view-admin" class="hidden flex-grow flex flex-col">
+    <!-- Cabecera Admin -->
+    <header class="bg-slate-900 text-white py-6 px-4 shadow-md">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <span class="bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs px-2 py-0.5 rounded-md font-bold uppercase tracking-wider">
+            Modo Coordinador Autorizado
+          </span>
+          <h1 class="text-xl md:text-2xl font-bold mt-1">Control de Inscripciones Real-Time</h1>
+          <p class="text-slate-400 text-xs">Fuente-Álamo - DIPUALBA PROTEGE II</p>
+        </div>
+        <div class="flex gap-2 w-full sm:w-auto">
+          <button onclick="exportToCSV()" class="flex-1 sm:flex-initial bg-forest-700 hover:bg-forest-600 text-white font-bold text-xs px-4 py-2.5 rounded-lg transition-all flex items-center justify-center gap-1.5 shadow-sm">
+            📥 Descargar Excel / CSV
+          </button>
+          <button onclick="cerrarSesionAdmin()" class="flex-1 sm:flex-initial bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs px-4 py-2.5 rounded-lg transition-all">
+            Cerrar Panel
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl w-full mx-auto p-4 md:p-6 flex-grow space-y-6">
+      
+      <!-- Panel de Control y Configuración de Enlace -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Estado General -->
+        <div class="lg:col-span-2 flex flex-col justify-between bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div>
+            <h3 class="font-bold text-slate-800 text-base">Base de datos del Sondeo</h3>
+            <p class="text-xs text-slate-500 mt-1">Métricas y registros acumulados de los participantes de Fuente-Álamo en tiempo real.</p>
+          </div>
+          <div class="flex gap-2 mt-4">
+            <button onclick="injectSimulatedData()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-2.5 rounded-lg transition-all">
+              ⚡ Simular Inscripción
+            </button>
+            <button onclick="confirmClearAll()" class="bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold px-3 py-2.5 rounded-lg transition-all">
+              🗑️ Vaciar Listado
+            </button>
+          </div>
+        </div>
+
+        <!-- CONFIGURACIÓN DE ENLACE DE DIFUSIÓN (SOLUCIÓN AL ERROR 404) -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">⚙️</span>
+            <h3 class="font-bold text-slate-800 text-sm">Enlace de Difusión</h3>
+          </div>
+          <p class="text-xs text-slate-500">
+            Define la URL real donde publicarás este archivo HTML para que el botón de compartir copie la dirección correcta y evite el error 404.
+          </p>
+          <div class="space-y-2">
+            <input type="url" id="input-custom-url" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-forest-600 focus:outline-none" placeholder="https://miayuntamiento.es/sondeo">
+            <button onclick="guardarUrlPersonalizada()" class="w-full bg-forest-800 hover:bg-forest-700 text-white font-bold text-xs py-2 rounded-lg transition-all">
+              Guardar Enlace de Compartir
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Tarjetas de Estadísticas -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Inscritos</span>
+          <span id="stat-total" class="text-3xl font-extrabold text-slate-900 mt-2">0</span>
+          <span class="text-xs text-slate-400 mt-1">Registros en total</span>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Interés Firme (Sí)</span>
+          <span id="stat-yes-percent" class="text-3xl font-extrabold text-forest-600 mt-2">0%</span>
+          <span id="stat-yes-count" class="text-xs text-slate-400 mt-1">0 alumnos directos</span>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">En Desempleo</span>
+          <span id="stat-unemployed" class="text-3xl font-extrabold text-blue-600 mt-2">0%</span>
+          <span id="stat-unemployed-count" class="text-xs text-slate-400 mt-1">0 personas</span>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Origen Extranjero</span>
+          <span id="stat-foreign" class="text-3xl font-extrabold text-amber-600 mt-2">0</span>
+          <span class="text-xs text-slate-400 mt-1">Colectivo prioritario 🌍</span>
+        </div>
+      </div>
+
+      <!-- Gráficos -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Gráfica Intención -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <h4 class="font-bold text-slate-800 text-sm">¿Te apuntarías al curso?</h4>
+          <div class="space-y-3 pt-2">
+            <div>
+              <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+                <span>Sí, firmemente</span>
+                <span id="bar-yes-label" class="font-bold">0% (0)</span>
+              </div>
+              <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+                <div id="bar-yes" class="bg-forest-600 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+                <span>Depende de horario/fecha</span>
+                <span id="bar-maybe-label" class="font-bold">0% (0)</span>
+              </div>
+              <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+                <div id="bar-maybe" class="bg-amber-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+                <span>No me interesa</span>
+                <span id="bar-no-label" class="font-bold">0% (0)</span>
+              </div>
+              <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+                <div id="bar-no" class="bg-slate-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colectivos -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <h4 class="font-bold text-slate-800 text-sm">Distribución de Colectivos Prioritarios</h4>
+          <div class="space-y-3 pt-1">
+            <div class="flex items-center justify-between text-xs border-b border-slate-100 pb-2">
+              <span class="text-slate-600">Desempleado/a de larga duración</span>
+              <span id="col-ld-count" class="bg-forest-100 text-forest-800 font-bold px-2 py-0.5 rounded-full">0</span>
+            </div>
+            <div class="flex items-center justify-between text-xs border-b border-slate-100 pb-2">
+              <span class="text-slate-600">Mayor de 45 años</span>
+              <span id="col-m45-count" class="bg-forest-100 text-forest-800 font-bold px-2 py-0.5 rounded-full">0</span>
+            </div>
+            <div class="flex items-center justify-between text-xs border-b border-slate-100 pb-2">
+              <span class="text-slate-600">Persona con discapacidad (&ge;33%)</span>
+              <span id="col-dis-count" class="bg-forest-100 text-forest-800 font-bold px-2 py-0.5 rounded-full">0</span>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-emerald-700 font-semibold">Participante de origen extranjero 🌍</span>
+              <span id="col-foreign-count" class="bg-emerald-600 text-white font-bold px-2.5 py-0.5 rounded-full">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla de Respuestas -->
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
+                <th class="p-4">Nombre</th>
+                <th class="p-4">Contacto</th>
+                <th class="p-4">Edad</th>
+                <th class="p-4">Sit. Laboral</th>
+                <th class="p-4">Colectivos</th>
+                <th class="p-4">¿Se apunta?</th>
+                <th class="p-4">Preferencia</th>
+              </tr>
+            </thead>
+            <tbody id="responses-table-body" class="divide-y divide-slate-100 text-slate-700">
+              <!-- Cargado dinámicamente -->
+            </tbody>
+          </table>
+          <div id="no-data-msg" class="p-8 text-center text-slate-400 hidden">
+            No se han recibido respuestas reales todavía en Fuente-Álamo.
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL DE ADVERTENCIA PARA ENLACES PRIVADOS (SOLUCIÓN EXPLICATIVA AL USUARIO) -->
+  <div id="modal-sandbox-warning" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-white w-full max-w-lg rounded-2xl p-6 shadow-2xl border border-slate-100 space-y-4">
+      <div class="flex items-start gap-3">
+        <span class="text-3xl shrink-0">⚠️</span>
+        <div class="space-y-1">
+          <h3 class="text-lg font-bold text-slate-900">Enlace de Desarrollo Privado Detectado</h3>
+          <p class="text-xs text-slate-500">¿Por qué tus vecinos ven un error 404?</p>
+        </div>
+      </div>
+      <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl space-y-2 text-xs text-slate-700 leading-relaxed">
+        <p>
+          Estás previsualizando la encuesta dentro del <strong>entorno de trabajo privado y cerrado de Canvas</strong>. Este enlace tiene un identificador temporal que solo te pertenece a ti.
+        </p>
+        <p class="font-semibold text-amber-900">
+          Si compartes directamente la dirección actual del navegador, tus vecinos recibirán un error 404 (página no encontrada).
+        </p>
+      </div>
+      <div class="space-y-3 text-xs text-slate-600">
+        <p class="font-bold text-slate-800">¿Cómo publicarlo de forma correcta?</p>
+        <ol class="list-decimal pl-4 space-y-1">
+          <li><strong>Descarga este archivo:</strong> Utiliza el botón de exportación del editor de código para descargar este <code class="bg-slate-100 px-1 py-0.5 rounded font-mono">index.html</code>.</li>
+          <li><strong>Alójalo públicamente:</strong> Súbelo al servidor web de tu Ayuntamiento, o utiliza un servicio de hosting gratuito (como GitHub Pages, Netlify o Vercel) para tener una dirección web real.</li>
+          <li><strong>Configura el enlace:</strong> Añade ese enlace público definitivo aquí abajo. Así, el botón de compartir siempre copiará la URL correcta sin errores 404.</li>
+        </ol>
+      </div>
+      
+      <div class="pt-2">
+        <label for="modal-input-url" class="block text-xs font-semibold text-slate-500 mb-1">Enlace Público Real de la Encuesta</label>
+        <input type="url" id="modal-input-url" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-forest-600 focus:outline-none" placeholder="https://ayuntamiento-fuentealamo.es/sondeomontes">
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2 pt-2 text-xs">
+        <button onclick="guardarUrlDesdeModal()" class="flex-1 bg-forest-700 hover:bg-forest-600 text-white font-bold py-3 rounded-xl transition-all">
+          Guardar Enlace y Cerrar
+        </button>
+        <button onclick="copiarEnlaceTemporalAnyway()" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold py-3 px-4 rounded-xl transition-all">
+          Copiar enlace actual de todos modos
+        </button>
+        <button onclick="cerrarModalWarning()" class="bg-slate-50 hover:bg-slate-100 text-slate-400 py-3 px-4 rounded-xl transition-all">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE ACCESO / LOGIN COORDINADOR -->
+  <div id="modal-login" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-white w-full max-w-sm rounded-2xl p-6 shadow-2xl border border-slate-100 space-y-4">
+      <div class="text-center space-y-1">
+        <span class="text-3xl">🔑</span>
+        <h3 class="text-lg font-bold text-slate-900">Acceso Coordinador</h3>
+        <p class="text-xs text-slate-500">Introduce la clave para acceder al panel seguro</p>
+      </div>
+      <div>
+        <label for="admin-pass" class="block text-xs font-semibold text-slate-500 mb-1">Clave de Acceso</label>
+        <input type="password" id="admin-pass" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-forest-600 text-center tracking-widest font-mono" placeholder="••••••••">
+      </div>
+      <div class="flex gap-2 pt-2">
+        <button onclick="cerrarModalLogin()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-xs py-3 rounded-xl transition-all">
+          Cancelar
+        </button>
+        <button onclick="validarAccesoAdmin()" class="flex-1 bg-forest-700 hover:bg-forest-600 text-white font-semibold text-xs py-3 rounded-xl transition-all">
+          Acceder
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIRMACIÓN VACIAR DATOS -->
+  <div id="modal-confirm-clear" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-white w-full max-w-sm rounded-2xl p-6 shadow-2xl border border-slate-100 space-y-4 text-center">
+      <span class="text-3xl inline-block">🗑️</span>
+      <h3 class="text-lg font-bold text-slate-900">¿Vaciar Base de Datos?</h3>
+      <p class="text-xs text-slate-500 leading-relaxed">
+        Esta acción eliminará de forma permanente todas las inscripciones registradas para el sondeo en Fuente-Álamo. No se puede deshacer.
+      </p>
+      <div class="flex gap-2 pt-2 text-xs font-bold">
+        <button onclick="cerrarModalConfirmClear()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-600 py-3 rounded-xl transition-all">
+          Cancelar
+        </button>
+        <button onclick="ejecutarVaciarBaseDatos()" class="flex-1 bg-red-600 hover:bg-red-500 text-white py-3 rounded-xl transition-all">
+          Sí, eliminar todo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIE DE PÁGINA (Botón de acceso oculto para los vecinos) -->
+  <footer class="bg-slate-900 text-slate-400 text-center py-8 border-t border-slate-800 text-xs shrink-0">
+    <div class="max-w-3xl mx-auto px-4 space-y-3">
+      <p>Sondeo de Gestión de Participación - Ayuntamiento de Fuente-Álamo / Diputación de Albacete</p>
+      <div class="flex justify-center items-center gap-4 text-slate-500 text-[11px]">
+        <span>&copy; 2026 DIPUALBA PROTEGE II.</span>
+        <button onclick="abrirModalLogin()" class="hover:text-amber-400 hover:underline transition-all flex items-center gap-1">
+          🔐 Acceso Coordinación
+        </button>
+        <button onclick="copiarEnlacePublico()" class="hover:text-emerald-400 hover:underline transition-all flex items-center gap-1">
+          🔗 Copiar Enlace Público
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTEGRACIÓN CON FIREBASE EN TIEMPO REAL -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInWithCustomToken, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot, query, deleteDoc, doc, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Variables globales
+    let db = null;
+    let auth = null;
+    let appId = 'default-app-id';
+    let user = null;
+    let sondeoResponses = [];
+
+    // Clave de administración configurada por seguridad en frontend
+    const ADMIN_PASSCODE = "alamo2026";
+
+    // Inicializar Firebase
+    const initFirebase = async () => {
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+          appId = typeof __app_id !== 'undefined' ? __app_id : 'fuente-alamo-montes-sondeo';
+
+          // Autenticación (MANDATORIA - REGLA 3)
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+        } else {
+          console.warn("Firebase no configurado. Utilizando modo de almacenamiento local (offline).");
+          loadLocalData();
+        }
+      } catch (err) {
+        console.error("Error al inicializar base de datos en la nube:", err);
+        loadLocalData();
+      }
+    };
+
+    // Escuchar cambios de autenticación y cargar el canal en tiempo real
+    if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+      initFirebase().then(() => {
+        if (auth) {
+          onAuthStateChanged(auth, (authUser) => {
+            user = authUser;
+            if (user) {
+              listenToRealTimeSondeos();
+            }
+          });
+        }
+      });
+    } else {
+      // Si no hay configuración de base de datos activa por la plataforma, cargamos LocalStorage
+      window.addEventListener('load', () => {
+        loadLocalData();
+        updateDashboard();
+        inicializarInputsUrl();
+      });
+    }
+
+    // CARGAR DATOS LOCALES DE RESPALDO (Offline o desarrollo)
+    function loadLocalData() {
+      const stored = localStorage.getItem('fuentealamo_sondeo_secure');
+      if (stored) {
+        sondeoResponses = JSON.parse(stored);
+      } else {
+        sondeoResponses = getInitialSampleData();
+        localStorage.setItem('fuentealamo_sondeo_secure', JSON.stringify(sondeoResponses));
+      }
+    }
+
+    function saveLocalData() {
+      localStorage.setItem('fuentealamo_sondeo_secure', JSON.stringify(sondeoResponses));
+    }
+
+    // DATOS INICIALES DE EJEMPLO
+    function getInitialSampleData() {
+      return [
+        { fullName: "Roberto Herrero García", phone: "654129823", age: 48, laboral: "Desempleado", colectivos: ["Mayor 45 años", "Desempleado Larga Duración"], interest: "Sí", schedule: "Mañanas", notes: "Llevo tiempo buscando algo de cuidado forestal." },
+        { fullName: "Amina Aloui", phone: "691238473", age: 29, laboral: "Desempleado", colectivos: ["Origen extranjero"], interest: "Sí", schedule: "Mañanas", notes: "Me interesa mucho la beca." },
+        { fullName: "Carlos Mateo Alfaro", phone: "632009112", age: 51, laboral: "Otro", colectivos: ["Mayor 45 años", "Persona con discapacidad"], interest: "Depende", schedule: "Tardes", notes: "Trabajo a turnos a veces." },
+        { fullName: "Ionut Popescu", phone: "643882773", age: 38, laboral: "Desempleado", colectivos: ["Origen extranjero", "Desempleado Larga Duración"], interest: "Sí", schedule: "Indiferente", notes: "" }
+      ];
+    }
+
+    // ESCUCHAR FIRESTORE EN TIEMPO REAL (MANDATORIO - REGLA 1 y 2)
+    function listenToRealTimeSondeos() {
+      if (!db || !user) return;
+      
+      // Colección pública siguiendo estrictamente la REGLA 1 de rutas de artifacts
+      const publicCol = collection(db, 'artifacts', appId, 'public', 'data', 'inscripciones');
+
+      // Escuchador en tiempo real con control de errores requerido
+      onSnapshot(publicCol, (snapshot) => {
+        const fetched = [];
+        snapshot.forEach(doc => {
+          fetched.push({ id: doc.id, ...doc.data() });
+        });
+        sondeoResponses = fetched;
+        updateDashboard();
+        inicializarInputsUrl();
+      }, (error) => {
+        console.error("Error en Snapshot de Firestore:", error);
+      });
+    }
+
+    // ENVIAR FORMULARIO (Guarda en la nube o localmente)
+    window.submitForm = async function(event) {
+      event.preventDefault();
+
+      // Recoger Colectivos Marcados
+      const checkboxes = document.getElementsByName("colectivos");
+      const selectedColectivos = [];
+      checkboxes.forEach(cb => {
+        if (cb.checked) {
+          selectedColectivos.push(cb.value);
+        }
+      });
+
+      const response = {
+        fullName: document.getElementById("fullName").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        age: parseInt(document.getElementById("age").value),
+        laboral: document.getElementById("laboral").value,
+        colectivos: selectedColectivos,
+        interest: document.getElementById("interest").value,
+        schedule: document.getElementById("schedule").value,
+        notes: document.getElementById("notes").value.trim(),
+        timestamp: new Date().getTime()
+      };
+
+      try {
+        if (db && user) {
+          // Escritura segura de acuerdo a la REGLA 1
+          const publicCol = collection(db, 'artifacts', appId, 'public', 'data', 'inscripciones');
+          await addDoc(publicCol, response);
+        } else {
+          // Modo local fallback
+          sondeoResponses.unshift(response);
+          saveLocalData();
+          updateDashboard();
+        }
+
+        showNotification("¡Tu inscripción ha sido guardada con éxito!");
+        document.getElementById("public-form").reset();
+      } catch (err) {
+        console.error("Error al registrar participante:", err);
+        showNotification("No se ha podido procesar, por favor intente nuevamente.", "error");
+      }
+    };
+
+    // MODAL DE CONFIRMACIÓN DE VACIADO
+    window.confirmClearAll = function() {
+      const modal = document.getElementById("modal-confirm-clear");
+      modal.classList.remove("opacity-0", "pointer-events-none");
+      modal.classList.add("opacity-100");
+    };
+
+    window.cerrarModalConfirmClear = function() {
+      const modal = document.getElementById("modal-confirm-clear");
+      modal.classList.remove("opacity-100");
+      modal.classList.add("opacity-0", "pointer-events-none");
+    };
+
+    // ELIMINAR TODOS LOS REGISTROS (Modo administrador definitivo)
+    window.ejecutarVaciarBaseDatos = async function() {
+      cerrarModalConfirmClear();
+      try {
+        if (db && user) {
+          const publicCol = collection(db, 'artifacts', appId, 'public', 'data', 'inscripciones');
+          const querySnapshot = await getDocs(publicCol);
+          const deletePromises = [];
+          querySnapshot.forEach((docSnap) => {
+            deletePromises.push(deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'inscripciones', docSnap.id)));
+          });
+          await Promise.all(deletePromises);
+        } else {
+          sondeoResponses = [];
+          saveLocalData();
+          updateDashboard();
+        }
+        showNotification("Se ha limpiado el listado de forma permanente.");
+      } catch (err) {
+        console.error("Error al borrar colección:", err);
+        showNotification("Error al borrar registros de la base de datos.", "error");
+      }
+    };
+
+    // INYECTAR DATOS DE PRUEBA (Para pruebas del administrador)
+    window.injectSimulatedData = async function() {
+      const names = ["Andrei Muresan", "Lucía Martínez", "Fátima Zahra", "Pedro José Ruano", "Sonia Alcolea", "Mamadou Diallo"];
+      const laboralOptions = ["Desempleado", "Trabajador", "Estudiante", "Otro"];
+      const interestOptions = ["Sí", "Depende", "No"];
+      const scheduleOptions = ["Mañanas", "Tardes", "Indiferente"];
+      const ageSim = Math.floor(Math.random() * (62 - 18) + 18);
+      const randomName = names[Math.floor(Math.random() * names.length)];
+      
+      const colSim = [];
+      if (Math.random() > 0.4) colSim.push("Mayor 45 años");
+      if (Math.random() > 0.5) colSim.push("Desempleado Larga Duración");
+      if (Math.random() > 0.6) colSim.push("Origen extranjero");
+
+      const newSim = {
+        fullName: `${randomName} (Prueba)`,
+        phone: "6" + Math.floor(10000000 + Math.random() * 90000000),
+        age: ageSim,
+        laboral: laboralOptions[Math.floor(Math.random() * laboralOptions.length)],
+        colectivos: colSim,
+        interest: interestOptions[Math.floor(Math.random() * 2)],
+        schedule: scheduleOptions[Math.floor(Math.random() * scheduleOptions.length)],
+        notes: "Inscripción inyectada simulada por el panel.",
+        timestamp: new Date().getTime()
+      };
+
+      try {
+        if (db && user) {
+          const publicCol = collection(db, 'artifacts', appId, 'public', 'data', 'inscripciones');
+          await addDoc(publicCol, newSim);
+        } else {
+          sondeoResponses.unshift(newSim);
+          saveLocalData();
+          updateDashboard();
+        }
+        showNotification("Inscripción de prueba añadida.");
+      } catch (err) {
+        console.error("Error al simular:", err);
+      }
+    };
+
+    // ACTUALIZAR MÉTRICAS DEL PANEL
+    function updateDashboard() {
+      const total = sondeoResponses.length;
+      document.getElementById("stat-total").textContent = total;
+
+      if (total === 0) {
+        document.getElementById("stat-yes-percent").textContent = "0%";
+        document.getElementById("stat-yes-count").textContent = "0 alumnos";
+        document.getElementById("stat-unemployed").textContent = "0%";
+        document.getElementById("stat-unemployed-count").textContent = "0 personas";
+        document.getElementById("stat-foreign").textContent = "0";
+
+        // Reset barras
+        resetBar("bar-yes", "bar-yes-label");
+        resetBar("bar-maybe", "bar-maybe-label");
+        resetBar("bar-no", "bar-no-label");
+
+        document.getElementById("col-ld-count").textContent = "0";
+        document.getElementById("col-m45-count").textContent = "0";
+        document.getElementById("col-dis-count").textContent = "0";
+        document.getElementById("col-foreign-count").textContent = "0";
+
+        document.getElementById("responses-table-body").innerHTML = "";
+        document.getElementById("no-data-msg").classList.remove("hidden");
+        return;
+      }
+
+      document.getElementById("no-data-msg").classList.add("hidden");
+
+      // Cálculos estadísticos
+      const yesCount = sondeoResponses.filter(r => r.interest === "Sí").length;
+      const maybeCount = sondeoResponses.filter(r => r.interest === "Depende").length;
+      const noCount = sondeoResponses.filter(r => r.interest === "No").length;
+
+      const yesPercent = Math.round((yesCount / total) * 100);
+      const maybePercent = Math.round((maybeCount / total) * 100);
+      const noPercent = Math.round((noCount / total) * 100);
+
+      document.getElementById("stat-yes-percent").textContent = `${yesPercent}%`;
+      document.getElementById("stat-yes-count").textContent = `${yesCount} de ${total}`;
+
+      const unemployedCount = sondeoResponses.filter(r => r.laboral === "Desempleado").length;
+      const unemployedPercent = Math.round((unemployedCount / total) * 100);
+      document.getElementById("stat-unemployed").textContent = `${unemployedPercent}%`;
+      document.getElementById("stat-unemployed-count").textContent = `${unemployedCount} en paro`;
+
+      const foreignCount = sondeoResponses.filter(r => r.colectivos && r.colectivos.includes("Origen extranjero")).length;
+      document.getElementById("stat-foreign").textContent = foreignCount;
+
+      // Actualizar gráficos
+      updateBar("bar-yes", "bar-yes-label", yesPercent, yesCount);
+      updateBar("bar-maybe", "bar-maybe-label", maybePercent, maybeCount);
+      updateBar("bar-no", "bar-no-label", noPercent, noCount);
+
+      // Contar colectivos
+      const ldCount = sondeoResponses.filter(r => r.colectivos && r.colectivos.includes("Desempleado Larga Duración")).length;
+      const m45Count = sondeoResponses.filter(r => r.colectivos && r.colectivos.includes("Mayor 45 años")).length;
+      const disCount = sondeoResponses.filter(r => r.colectivos && r.colectivos.includes("Persona con discapacidad")).length;
+
+      document.getElementById("col-ld-count").textContent = ldCount;
+      document.getElementById("col-m45-count").textContent = m45Count;
+      document.getElementById("col-dis-count").textContent = disCount;
+      document.getElementById("col-foreign-count").textContent = foreignCount;
+
+      // Render de tabla
+      const tbody = document.getElementById("responses-table-body");
+      tbody.innerHTML = "";
+
+      sondeoResponses.forEach(r => {
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-50 transition-colors border-b border-slate-100";
+
+        const colBadges = r.colectivos && r.colectivos.length > 0
+          ? r.colectivos.map(c => {
+              if (c === "Origen extranjero") return `<span class="inline-block bg-amber-100 text-amber-800 text-[10px] px-2 py-0.5 rounded-full font-bold font-sans">Extranjero 🌍</span>`;
+              return `<span class="inline-block bg-slate-100 text-slate-600 text-[10px] px-2 py-0.5 rounded-full mr-1">${c}</span>`;
+            }).join(" ")
+          : `<span class="text-xs text-slate-400 italic">Ninguno</span>`;
+
+        let intBadge = '';
+        if (r.interest === "Sí") intBadge = `<span class="bg-emerald-100 text-emerald-800 font-bold text-xs px-2 py-0.5 rounded-full">Sí</span>`;
+        else if (r.interest === "Depende") intBadge = `<span class="bg-amber-100 text-amber-800 font-bold text-xs px-2 py-0.5 rounded-full">Depende</span>`;
+        else intBadge = `<span class="bg-slate-100 text-slate-600 font-bold text-xs px-2 py-0.5 rounded-full">No</span>`;
+
+        tr.innerHTML = `
+          <td class="p-4 font-semibold text-slate-900">${escapeHTML(r.fullName)}</td>
+          <td class="p-4 text-xs font-mono text-slate-500">${escapeHTML(r.phone)}</td>
+          <td class="p-4">${r.age}</td>
+          <td class="p-4 text-xs text-slate-600">${r.laboral}</td>
+          <td class="p-4">${colBadges}</td>
+          <td class="p-4">${intBadge}</td>
+          <td class="p-4 text-xs font-semibold text-slate-600">${r.schedule}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function updateBar(barId, labelId, percent, count) {
+      document.getElementById(barId).style.width = `${percent}%`;
+      document.getElementById(labelId).textContent = `${percent}% (${count})`;
+    }
+
+    function resetBar(barId, labelId) {
+      document.getElementById(barId).style.width = `0%`;
+      document.getElementById(labelId).textContent = `0% (0)`;
+    }
+
+    // SANITIZACIÓN CONTRA INYECCIÓN HTML
+    function escapeHTML(str) {
+      if (!str) return '';
+      return str.replace(/[&<>'"]/g, 
+        tag => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          "'": '&#39;',
+          '"': '&quot;'
+        }[tag] || tag)
+      );
+    }
+
+    // EXPORTACIÓN EXCEL-CSV DE DATOS DE FUENTE-ÁLAMO
+    window.exportToCSV = function() {
+      if (sondeoResponses.length === 0) {
+        showNotification("No hay registros que descargar", "error");
+        return;
+      }
+      
+      let csvContent = "data:text/csv;charset=utf-8,";
+      csvContent += "Nombre y Apellidos;Telefono;Edad;Situacion Laboral;Colectivos Prioritarios;Se Apunta;Preferencia Horario;Comentarios\n";
+      
+      sondeoResponses.forEach(r => {
+        const row = [
+          r.fullName,
+          r.phone,
+          r.age,
+          r.laboral,
+          (r.colectivos || []).join(", "),
+          r.interest,
+          r.schedule,
+          r.notes || ""
+        ].map(text => `"${String(text).replace(/"/g, '""')}"`).join(";");
+        csvContent += row + "\n";
+      });
+      
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", `Sondeo_Montes_FuenteAlamo_${new Date().toISOString().slice(0,10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    };
+
+    // CONTROL DEL MODAL DE ACCESO SEGURO
+    window.abrirModalLogin = function() {
+      const modal = document.getElementById("modal-login");
+      modal.classList.remove("opacity-0", "pointer-events-none");
+      modal.classList.add("opacity-100");
+      document.getElementById("admin-pass").focus();
+    };
+
+    window.cerrarModalLogin = function() {
+      const modal = document.getElementById("modal-login");
+      modal.classList.remove("opacity-100");
+      modal.classList.add("opacity-0", "pointer-events-none");
+      document.getElementById("admin-pass").value = "";
+    };
+
+    window.validarAccesoAdmin = function() {
+      const pass = document.getElementById("admin-pass").value;
+      if (pass === ADMIN_PASSCODE) {
+        cerrarModalLogin();
+        mostrarVistaAdmin();
+      } else {
+        showNotification("Clave incorrecta. Acceso denegado.", "error");
+        document.getElementById("admin-pass").value = "";
+      }
+    };
+
+    function mostrarVistaAdmin() {
+      document.getElementById("view-public").classList.add("hidden");
+      document.getElementById("view-admin").classList.remove("hidden");
+      showNotification("Sesión iniciada como Coordinador", "success");
+      updateDashboard();
+    }
+
+    window.cerrarSesionAdmin = function() {
+      document.getElementById("view-admin").classList.add("hidden");
+      document.getElementById("view-public").classList.remove("hidden");
+      showNotification("Sesión de administrador finalizada");
+    };
+
+    // --- MANEJO DETECTADO DE SANDBOX (EVITAR ERROR 404 DE ENLACES TEMPORALES) ---
+
+    // Detectar si la URL actual es un entorno de desarrollo privado/sandbox
+    function isSandboxUrl(url) {
+      const u = url.toLowerCase();
+      return (
+        u.includes("usercontent") || 
+        u.includes("sandbox") || 
+        u.includes("stackblitz") || 
+        u.includes("webcontainer") ||
+        u.includes("localhost") ||
+        u.includes("127.0.0.1") ||
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(window.location.pathname.replace(/^\/|\/$/g, ''))
+      );
+    }
+
+    function inicializarInputsUrl() {
+      const savedUrl = localStorage.getItem('fuentealamo_custom_public_url');
+      const inputAdmin = document.getElementById("input-custom-url");
+      const inputModal = document.getElementById("modal-input-url");
+      
+      if (savedUrl) {
+        if (inputAdmin) inputAdmin.value = savedUrl;
+        if (inputModal) inputModal.value = savedUrl;
+      }
+    }
+
+    window.guardarUrlPersonalizada = function() {
+      const url = document.getElementById("input-custom-url").value.trim();
+      if (url && (url.startsWith("http://") || url.startsWith("https://"))) {
+        localStorage.setItem('fuentealamo_custom_public_url', url);
+        showNotification("Enlace público guardado con éxito.", "success");
+      } else {
+        showNotification("Introduce una URL válida que empiece por https://", "error");
+      }
+    };
+
+    window.guardarUrlDesdeModal = function() {
+      const url = document.getElementById("modal-input-url").value.trim();
+      if (url && (url.startsWith("http://") || url.startsWith("https://"))) {
+        localStorage.setItem('fuentealamo_custom_public_url', url);
+        cerrarModalWarning();
+        ejecutarCopiaPortapapeles(url);
+        showNotification("Enlace de difusión guardado y copiado.");
+      } else {
+        showNotification("Por favor, introduce una URL válida (ej. https://miayuntamiento.es)", "error");
+      }
+    };
+
+    window.copiarEnlaceTemporalAnyway = function() {
+      const urlSondeo = window.location.href.split('?')[0];
+      cerrarModalWarning();
+      ejecutarCopiaPortapapeles(urlSondeo);
+      showNotification("Enlace temporal copiado. Recuerda que podría dar error 404 a otros.", "error");
+    };
+
+    window.cerrarModalWarning = function() {
+      const modal = document.getElementById("modal-sandbox-warning");
+      modal.classList.remove("opacity-100");
+      modal.classList.add("opacity-0", "pointer-events-none");
+    };
+
+    // COPIA DE ENLACE PÚBLICO INTELIGENTE
+    window.copiarEnlacePublico = function() {
+      const customUrl = localStorage.getItem('fuentealamo_custom_public_url');
+      const currentUrl = window.location.href.split('?')[0];
+
+      // Si el coordinador definió una URL real, copiamos esa
+      if (customUrl) {
+        ejecutarCopiaPortapapeles(customUrl);
+        showNotification("¡Enlace público copiado para compartir!");
+        return;
+      }
+
+      // Si no hay configurada una real y detectamos que estamos en entorno privado, abrimos el modal asistente
+      if (isSandboxUrl(currentUrl)) {
+        const modal = document.getElementById("modal-sandbox-warning");
+        modal.classList.remove("opacity-0", "pointer-events-none");
+        modal.classList.add("opacity-100");
+        return;
+      }
+
+      // Si está en un entorno real y no es de desarrollo, copiamos tranquilamente
+      ejecutarCopiaPortapapeles(currentUrl);
+      showNotification("¡Enlace público de la encuesta copiado!");
+    };
+
+    // FUNCIÓN DE COPIAR ROBUSTA Y COMPATIBLE
+    function ejecutarCopiaPortapapeles(texto) {
+      const tempTextArea = document.createElement("textarea");
+      tempTextArea.value = texto;
+      
+      tempTextArea.style.position = "fixed";
+      tempTextArea.style.top = "0";
+      tempTextArea.style.left = "0";
+      tempTextArea.style.width = "2em";
+      tempTextArea.style.height = "2em";
+      tempTextArea.style.padding = "0";
+      tempTextArea.style.border = "none";
+      tempTextArea.style.outline = "none";
+      tempTextArea.style.boxShadow = "none";
+      tempTextArea.style.background = "transparent";
+      
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+      tempTextArea.setSelectionRange(0, 99999);
+      
+      try {
+        document.execCommand("copy");
+      } catch (err) {
+        console.error("Error al copiar texto:", err);
+      }
+      
+      document.body.removeChild(tempTextArea);
+    }
+
+    // GESTIÓN DE TOAST DE NOTIFICACIONES
+    function showNotification(msg, type = "success") {
+      const toast = document.getElementById("toast");
+      const toastIcon = document.getElementById("toast-icon");
+      const toastMessage = document.getElementById("toast-message");
+
+      toastIcon.textContent = type === "success" ? "✅" : "❌";
+      toastMessage.textContent = msg;
+
+      toast.classList.remove("opacity-0", "pointer-events-none");
+      toast.classList.add("opacity-100");
+
+      setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0", "pointer-events-none");
+      }, 3500);
+    }
+  </script>
+</body>
+</html>
+
+```
